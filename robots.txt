@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://saitamandd.github.io/sitemap.xml
