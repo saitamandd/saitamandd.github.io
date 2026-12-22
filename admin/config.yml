@@ -1,0 +1,375 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: saitamandd/saitamandd.github.io
+  branch: main
+  # Token sign-in works on GitHub Pages without a separate OAuth service.
+  auth_methods: [token]
+
+site_url: https://saitamandd.github.io
+logo_url: /assets/img/favicon.png
+media_folder: assets/img
+public_folder: /assets/img
+
+output:
+  yaml:
+    quote: none
+    indent_size: 2
+    indent_sequences: true
+    block_quote: true
+
+collections:
+  - name: pages
+    label: Pages & Settings
+    icon: dashboard
+    description: Manage your homepage, teaching page, site details, and academic links.
+    editor:
+      preview: false
+    files:
+      - name: home
+        label: Homepage & Biography
+        file: _pages/about.md
+        preview_path: /
+        fields:
+          - name: title
+            label: Page Title
+            widget: string
+          - name: subtitle
+            label: Subtitle
+            widget: text
+            hint: Your academic role and institution. Basic HTML is supported.
+          - name: profile
+            label: Profile Card
+            widget: object
+            fields:
+              - name: image
+                label: Profile Image Filename
+                widget: string
+                hint: Upload images through Assets, then enter the filename, for example prof_pic.jpg.
+              - name: align
+                label: Desktop Alignment
+                widget: select
+                options: [right, left]
+              - name: image_circular
+                label: Circular Image
+                widget: boolean
+              - name: more_info
+                label: Department and Address
+                widget: text
+                hint: Use one HTML paragraph per line, for example <p>Department of Education</p>.
+          - name: selected_papers
+            label: Show Selected Publications
+            widget: boolean
+          - name: social
+            label: Show Academic and Social Links
+            widget: boolean
+            hint: Add real links under Academic & Social Links before enabling this.
+          - name: body
+            label: Biography
+            widget: richtext
+
+      - name: teaching
+        label: Teaching
+        file: _pages/teaching.md
+        preview_path: /teaching/
+        fields:
+          - name: title
+            label: Page Title
+            widget: string
+          - name: description
+            label: Page Description
+            widget: text
+          - name: body
+            label: Courses, Supervision, and Teaching Approach
+            widget: richtext
+
+      - name: publications_page
+        label: Publications Page Settings
+        file: _pages/publications.md
+        preview_path: /publications/
+        fields:
+          - name: title
+            label: Page Title
+            widget: string
+          - name: description
+            label: Page Description
+            widget: text
+
+      - name: research_page
+        label: Research Page Settings
+        file: _pages/projects.md
+        preview_path: /research/
+        fields:
+          - name: title
+            label: Page Title
+            widget: string
+          - name: description
+            label: Page Description
+            widget: text
+
+      - name: cv_page
+        label: CV Page Settings
+        file: _pages/cv.md
+        preview_path: /cv/
+        fields:
+          - name: title
+            label: Page Title
+            widget: string
+          - name: description
+            label: Page Description
+            widget: text
+          - name: cv_pdf
+            label: Downloadable CV PDF
+            widget: file
+            required: false
+            media_folder: assets/pdf
+            public_folder: /assets/pdf
+            hint: Optional. Upload a PDF named cv.pdf to assets/pdf, then select it here.
+
+      - name: site_settings
+        label: General Site Settings
+        file: _config.yml
+        fields:
+          - name: title
+            label: Site Title
+            widget: string
+          - name: first_name
+            label: First Name
+            widget: string
+          - name: middle_name
+            label: Middle Name
+            widget: string
+            required: false
+          - name: last_name
+            label: Last Name
+            widget: string
+          - name: contact_note
+            label: Contact Note
+            widget: text
+            required: false
+          - name: description
+            label: Site Description
+            widget: text
+          - name: keywords
+            label: Search Keywords
+            widget: text
+          - name: url
+            label: Published Site URL
+            widget: string
+            hint: For a user site, use https://YOUR_USERNAME.github.io without a trailing slash.
+          - name: baseurl
+            label: Project Base Path
+            widget: string
+            required: false
+            hint: Leave empty for a user site. For a project site, use /REPOSITORY.
+          - name: footer_text
+            label: Footer Text
+            widget: text
+            hint: Basic HTML links are supported.
+
+      - name: socials
+        label: Academic & Social Links
+        file: _data/socials.yml
+        fields:
+          - name: email
+            label: Email Address
+            widget: string
+            required: false
+          - name: github_username
+            label: GitHub Username
+            widget: string
+            required: false
+          - name: linkedin_username
+            label: LinkedIn Username
+            widget: string
+            required: false
+          - name: scholar_userid
+            label: Google Scholar User ID
+            widget: string
+            required: false
+          - name: orcid_id
+            label: ORCID ID
+            widget: string
+            required: false
+            pattern: ['^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$', "Use the format 0000-0000-0000-0000."]
+          - name: rss_icon
+            label: Show RSS Icon
+            widget: boolean
+            required: false
+            default: false
+
+  - name: research
+    label: Research Projects
+    label_singular: Research Project
+    icon: science
+    description: Create and edit the research projects shown on your site.
+    folder: _projects
+    create: true
+    filter:
+      field: category
+      value: research
+    summary: "{{title}}"
+    editor:
+      preview: false
+    fields:
+      - name: layout
+        widget: hidden
+        default: page
+      - name: title
+        label: Project Title
+        widget: string
+      - name: description
+        label: Short Summary
+        widget: text
+      - name: importance
+        label: Display Order
+        widget: number
+        value_type: int
+        min: 1
+        default: 1
+        hint: Lower numbers appear first.
+      - name: category
+        widget: hidden
+        default: research
+      - name: img
+        label: Card Image Path
+        widget: string
+        required: false
+        hint: Optional path such as assets/img/project-image.jpg.
+      - name: related_publications
+        label: Show Related Publications
+        widget: boolean
+        default: false
+      - name: body
+        label: Project Details
+        widget: richtext
+
+  - name: publications
+    label: Publications (BibTeX)
+    icon: menu_book
+    description: Edit publication records using standard BibTeX syntax. Set selected to true to feature a publication on the homepage.
+    editor:
+      preview: false
+    files:
+      - name: bibliography
+        label: Publication Library
+        file: _bibliography/papers.bib
+        format: raw
+        fields:
+          - name: body
+            label: BibTeX Records
+            widget: text
+            hint: Keep the two front-matter delimiter lines at the top. Add doi, url, pdf, or code only when those resources exist.
+
+  - name: cv_data
+    label: CV Content
+    icon: description
+    description: Manage the structured entries displayed on your academic CV.
+    editor:
+      preview: false
+    files:
+      - name: cv
+        label: Education, Experience & Skills
+        file: _data/cv.yml
+        fields:
+          - name: cv
+            label: Academic CV
+            widget: object
+            fields:
+              - name: name
+                label: Full Name
+                widget: string
+              - name: label
+                label: Professional Title
+                widget: string
+              - name: email
+                label: Email Address
+                widget: string
+                required: false
+              - name: location
+                label: Location
+                widget: string
+                required: false
+              - name: summary
+                label: Professional Summary
+                widget: text
+              - name: sections
+                label: CV Sections
+                widget: object
+                fields:
+                  - name: Education
+                    label: Education
+                    label_singular: Degree
+                    widget: list
+                    summary: "{{studyType}} — {{institution}}"
+                    collapsed: auto
+                    fields:
+                      - { name: institution, label: Institution, widget: string }
+                      - { name: location, label: Location, widget: string, required: false }
+                      - { name: studyType, label: Degree, widget: string }
+                      - { name: area, label: Field of Study, widget: string, required: false }
+                      - { name: start_date, label: Start Year, widget: string }
+                      - { name: end_date, label: End Year or Present, widget: string }
+                      - { name: highlights, label: Highlights, widget: list, required: false }
+
+                  - name: Experience
+                    label: Experience
+                    label_singular: Role
+                    widget: list
+                    summary: "{{position}} — {{company}}"
+                    collapsed: auto
+                    fields:
+                      - { name: company, label: Institution or Organization, widget: string }
+                      - { name: position, label: Role, widget: string }
+                      - { name: location, label: Location, widget: string, required: false }
+                      - { name: start_date, label: Start Year, widget: string }
+                      - { name: end_date, label: End Year or Present, widget: string }
+                      - { name: summary, label: Summary, widget: text, required: false }
+                      - { name: highlights, label: Highlights, widget: list, required: false }
+
+                  - name: Publications
+                    label: Selected CV Publications
+                    label_singular: Publication
+                    widget: list
+                    summary: "{{title}}"
+                    collapsed: auto
+                    fields:
+                      - { name: title, label: Title, widget: string }
+                      - { name: authors, label: Authors, widget: list }
+                      - { name: publisher, label: Journal or Conference, widget: string, required: false }
+                      - { name: releaseDate, label: Publication Year, widget: string }
+                      - { name: summary, label: Summary, widget: text, required: false }
+
+                  - name: Projects
+                    label: CV Projects
+                    label_singular: Project
+                    widget: list
+                    required: false
+                    summary: "{{name}}"
+                    collapsed: auto
+                    fields:
+                      - { name: name, label: Project Title, widget: string }
+                      - { name: summary, label: Summary, widget: text, required: false }
+                      - { name: highlights, label: Highlights, widget: list, required: false }
+                      - { name: start_date, label: Start Year, widget: string }
+                      - { name: end_date, label: End Year or Present, widget: string }
+
+                  - name: Skills
+                    label: Skills
+                    label_singular: Skill Group
+                    widget: list
+                    summary: "{{name}}"
+                    fields:
+                      - { name: name, label: Group Name, widget: string }
+                      - { name: keywords, label: Skills, widget: text }
+
+                  - name: Languages
+                    label: Languages
+                    label_singular: Language
+                    widget: list
+                    required: false
+                    summary: "{{name}}"
+                    fields:
+                      - { name: name, label: Language, widget: string }
+                      - { name: summary, label: Proficiency, widget: string }

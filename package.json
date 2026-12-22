@@ -1,0 +1,19 @@
+{
+  "scripts": {
+    "dev": "node scripts/jekyll.mjs serve --host 0.0.0.0 --port 7100",
+    "build": "node scripts/jekyll.mjs build",
+    "test:site": "node scripts/verify-site.mjs",
+    "test:cms": "node scripts/verify-cms.mjs",
+    "lint:prettier": "prettier . --check",
+    "lint:style-contract": "node test/style_contract.js",
+    "test:visual": "playwright test --config test/visual/playwright.config.js",
+    "test:visual:update": "playwright test --config test/visual/playwright.config.js --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@shopify/prettier-plugin-liquid": "^1.11.1",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.9.9"
+  }
+}

@@ -1,0 +1,107 @@
+cv:
+  name: Duc Dung Nguyen
+  label: Head of AITech Lab · Lecturer and Researcher
+  email: nddung@hcmut.edu.vn
+  location: Ho Chi Minh City, Vietnam
+  image: ""
+  summary: Head of AITech Lab (ML4U) and faculty member at HCMUT, researching computer vision, 3D scene understanding, speech processing, generative models, and reinforcement learning.
+
+  sections:
+    Education:
+      - institution: Sungkyunkwan University (SKKU)
+        location: South Korea
+        area: Computer Science
+        studyType: Doctor of Philosophy (PhD)
+        start_date: "2009"
+        end_date: "2013"
+        highlights:
+          - Research on mathematical models and optimization for computer vision and image processing.
+          - Topics included optical flow, stereo vision, image restoration, and image enhancement.
+
+      - institution: Sungkyunkwan University (SKKU)
+        location: South Korea
+        area: Computer Science
+        studyType: Master of Science (MS)
+        start_date: "2007"
+        end_date: "2009"
+        highlights:
+          - Studied low-level techniques in computer vision.
+
+      - institution: Ho Chi Minh City University of Technology
+        location: Ho Chi Minh City, Vietnam
+        area: Computer Science
+        studyType: Bachelor's degree
+        start_date: "2002"
+        end_date: "2007"
+        highlights:
+          - Research on parallel-processing models and fault-tolerant mechanisms for parallel systems.
+
+    Experience:
+      - company: Ho Chi Minh City University of Technology
+        position: Head of AITech Lab — Advanced Intelligence Technologies Lab
+        location: Ho Chi Minh City, Vietnam
+        start_date: Jun 2024
+        end_date: Present
+        summary: Leads AITech Lab (ML4U), bringing faculty, students, and collaborators together to study how machines perceive scenes, process speech, and learn from their surroundings.
+        highlights:
+          - Founded the ML4U research group in 2016.
+          - Research and mentoring across computer vision, speech processing, generative models, and reinforcement learning.
+
+      - company: Ho Chi Minh City University of Technology
+        position: Lecturer and Researcher
+        location: Ho Chi Minh City, Vietnam
+        start_date: Sep 2015
+        end_date: Present
+        summary: Faculty member in Computer Science within the Faculty of Computer Science and Engineering.
+        highlights:
+          - Research in machine learning, computer vision, image processing, and intelligent systems.
+          - Academic reviewer for international journals and conferences.
+
+      - company: Sungkyunkwan University
+        position: Postdoctoral Researcher
+        location: Gyeonggi, South Korea
+        start_date: Mar 2014
+        end_date: Sep 2015
+        summary: Worked on machine learning for object detection and recognition, including a 3D object detection and recognition project.
+
+    Publications:
+      - title: "MAGE: A Coarse-to-Fine Speech Enhancer with Masked Generative Model"
+        authors:
+          - The Hieu Pham
+          - Tan Dat Nguyen
+          - Phuong Thanh Tran
+          - Joon Son Chung
+          - Duc Dung Nguyen
+        publisher: IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+        releaseDate: "2026"
+
+      - title: "UCAN: Unified Convolutional Attention Network for Expansive Receptive Fields in Lightweight Super-Resolution"
+        authors:
+          - Cao Thien Tan
+          - Phan Thi Thu Trang
+          - Do Nghiem Duc
+          - Ho Ngoc Anh
+          - Hanyang Zhuang
+          - Nguyen Duc Dung
+        publisher: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+        releaseDate: "2026"
+
+      - title: Semi-supervised 3D Semantic Scene Completion with 2D Vision Foundation Model Guidance
+        authors:
+          - Duc-Hai Pham
+          - Duc-Dung Nguyen
+          - Anh Pham
+          - Tuan Ho
+          - Phong Nguyen
+          - Khoi Nguyen
+          - Rang Nguyen
+        publisher: AAAI Conference on Artificial Intelligence
+        releaseDate: "2025"
+
+    Skills:
+      - name: Computer Vision
+        keywords: 3D vision, monocular depth estimation, scene reconstruction, object detection, image processing
+      - name: Machine Learning
+        keywords: Generative models, multimodal AI, speech processing, reinforcement learning, real-time intelligent systems
+      - name: Academic Leadership
+        keywords: Research supervision, laboratory leadership, international collaboration, scholarly review
