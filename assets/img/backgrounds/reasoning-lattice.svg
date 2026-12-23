@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" fill="none">
+  <defs>
+    <linearGradient id="lattice-fade" x1="180" y1="160" x2="1320" y2="790" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2a78ba" stop-opacity="0.08" />
+      <stop offset="0.5" stop-color="#2a78ba" stop-opacity="0.26" />
+      <stop offset="1" stop-color="#52a5d7" stop-opacity="0.08" />
+    </linearGradient>
+    <radialGradient id="node-glow">
+      <stop stop-color="#73bce9" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#73bce9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle cx="978" cy="376" r="240" fill="url(#node-glow)" />
+  <g stroke="url(#lattice-fade)" stroke-width="1.25">
+    <path d="M78 270 286 164l182 112 198-154 186 120 232-106 262 140M78 270l98 250 202-108 162 198 216-132 212 154 210-138 168 76M286 164l92 248 88-136 74 334 126-488 90 356 96-236 116 390 116-496 94 358 168-264M176 520l364 90 328-368 310 252M378 412l474 66 326-342M540 610l428 22 378-356" />
+    <path d="m286 164 380 314 418-342M176 520l490-398 502 510M378 412l590 220M540 610l544-374M756 478l422 16" stroke-dasharray="5 9" />
+    <path d="m978 250 126 72v146l-126 74-126-74V322z" />
+    <path d="m978 250 126 218-126 74-126-220zM852 322l252 146M852 468l252-146" opacity="0.7" />
+  </g>
+  <g fill="#f2f8fd" stroke="#2f80bd" stroke-width="1.6" opacity="0.4">
+    <circle cx="78" cy="270" r="6" />
+    <circle cx="286" cy="164" r="9" />
+    <circle cx="468" cy="276" r="5" />
+    <circle cx="666" cy="122" r="11" />
+    <circle cx="852" cy="242" r="6" />
+    <circle cx="1084" cy="136" r="8" />
+    <circle cx="1346" cy="276" r="6" />
+    <circle cx="176" cy="520" r="8" />
+    <circle cx="378" cy="412" r="6" />
+    <circle cx="540" cy="610" r="10" />
+    <circle cx="756" cy="478" r="6" />
+    <circle cx="968" cy="632" r="9" />
+    <circle cx="1178" cy="494" r="6" />
+    <circle cx="1346" cy="570" r="8" />
+    <circle cx="978" cy="376" r="13" />
+  </g>
+  <g fill="#3c8dc8" opacity="0.18">
+    <circle cx="286" cy="164" r="24" />
+    <circle cx="666" cy="122" r="28" />
+    <circle cx="540" cy="610" r="28" />
+    <circle cx="978" cy="376" r="38" />
+    <circle cx="968" cy="632" r="24" />
+  </g>
+  <g stroke="#4596ca" opacity="0.18">
+    <path d="M116 806h224l84-74h238l84 74h264l94-82h250" />
+    <path d="M340 806v70m322-144v-70m348 144v70" stroke-dasharray="4 8" />
+    <circle cx="116" cy="806" r="4" />
+    <circle cx="662" cy="732" r="4" />
+    <circle cx="1354" cy="724" r="4" />
+  </g>
+</svg>

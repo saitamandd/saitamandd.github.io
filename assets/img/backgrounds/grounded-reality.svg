@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" fill="none">
+  <defs>
+    <linearGradient id="ground-fade" x1="720" y1="270" x2="720" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b8fc5" stop-opacity="0.04" />
+      <stop offset="0.48" stop-color="#3b8fc5" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#3b8fc5" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="solid-face" x1="1050" y1="300" x2="1210" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9d9f2" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#3d8fc7" stop-opacity="0.06" />
+    </linearGradient>
+    <radialGradient id="horizon-glow">
+      <stop stop-color="#83c7e9" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#83c7e9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <ellipse cx="804" cy="314" rx="570" ry="208" fill="url(#horizon-glow)" />
+  <g stroke="url(#ground-fade)" stroke-width="1.15">
+    <path d="M-120 326h1680M-120 386h1680M-120 468h1680M-120 580h1680M-120 732h1680M-120 930h1680" />
+    <path d="M770 310-160 960M770 310 62 960M770 310 284 960M770 310 506 960M770 310 728 960M770 310 950 960M770 310 1172 960M770 310 1394 960M770 310 1616 960" />
+    <path d="M-80 694 74 622l120 38 144-116 132 64 166-164 116 94 144-86 120 58 144-120 158 82 162-34" />
+    <path d="M-60 748 90 672l112 42 144-114 132 64 160-158 120 96 146-90 116 60 148-116 154 84 166-38" opacity="0.65" />
+    <path d="m74 622 16 50 104-12 8-54M338 544l8 56 124 8 6-72M636 444l2 62 114 32 4-86M896 452l8 60 112-2 4-62M1160 390l8 66 150 20 4-44" opacity="0.7" />
+  </g>
+  <g stroke="#3587bd" stroke-width="1.25" opacity="0.24">
+    <path d="M770 310V86M736 310h68M748 278h44M756 246h28" stroke-dasharray="5 8" />
+    <circle cx="770" cy="310" r="14" />
+    <circle cx="770" cy="310" r="4" fill="#75b9dd" />
+    <path d="M1012 318 1112 260l104 58-102 62z" fill="url(#solid-face)" />
+    <path d="M1012 318v122l102 60V380zM1114 380v120l102-60V318" />
+    <path d="m1012 440 102-122 102 122M1112 260v120" opacity="0.7" />
+    <path d="m306 376 72-42 76 42-76 44zM306 376v82l72 42v-80M378 420v80l76-42v-82" />
+    <path d="m566 244 60-34 62 34-62 36zM566 244v70l60 36v-70M626 280v70l62-36v-70" opacity="0.7" />
+  </g>
+  <g fill="#3689bf" opacity="0.2">
+    <circle cx="186" cy="210" r="4" />
+    <circle cx="240" cy="164" r="2.5" />
+    <circle cx="864" cy="150" r="4" />
+    <circle cx="914" cy="110" r="2.5" />
+    <circle cx="1270" cy="196" r="3" />
+    <circle cx="1322" cy="246" r="5" />
+  </g>
+  <g stroke="#4a98c7" opacity="0.18">
+    <path d="M192 846h148l42-42h158M892 822h166l46 46h188" />
+    <circle cx="192" cy="846" r="4" />
+    <circle cx="540" cy="804" r="4" />
+    <circle cx="892" cy="822" r="4" />
+    <circle cx="1292" cy="868" r="4" />
+  </g>
+</svg>
