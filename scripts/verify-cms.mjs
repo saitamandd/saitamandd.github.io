@@ -257,12 +257,34 @@ try {
 
   await page.getByText("Pages & Settings", { exact: true }).first().click();
   await page.waitForTimeout(500);
+  await page.getByText("General Site Settings", { exact: true }).click();
+  const rotationSwitch = page.getByRole("switch", { name: "Rotate Background Every Day", exact: true });
+  if ((await rotationSwitch.getAttribute("aria-checked")) !== "true") issues.push("Daily background rotation was not enabled by default");
+  await rotationSwitch.click();
+  await page.getByRole("radio", { name: "Dialogue Waves (Converse)", exact: true }).click();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: path.join(output, "admin-background-setting-1440.png"), fullPage: true });
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.waitForTimeout(1000);
+  const savedConfig = await page.evaluate(() => window.__cmsTestFiles["_config.yml"]);
+  if (!savedConfig.includes("background_design: dialogue-waves")) issues.push("Background design selection was not saved");
+  if (!savedConfig.includes("background_auto_rotate: false")) issues.push("Daily background rotation was not disabled");
+  if (!savedConfig.includes("title: Duc Dung Nguyen") || !savedConfig.includes("al_folio:")) issues.push("General site settings were not preserved");
+
+  await page.getByText("Pages & Settings", { exact: true }).first().click();
+  await page.waitForTimeout(500);
   await page.getByText("Research Projects", { exact: true }).click();
   await page.waitForTimeout(500);
   await page.getByText("3D Vision & Spatial Intelligence", { exact: true }).click();
   await preview.locator(".preview-research").waitFor({ timeout: 10000 });
   await page.getByLabel("Project Title", { exact: true }).fill("3D Vision & Spatial Intelligence — CMS verified");
   await preview.getByRole("heading", { name: "3D Vision & Spatial Intelligence — CMS verified", exact: true }).waitFor({ timeout: 5000 });
+  if ((await preview.locator(".preview-project-methods li").count()) !== 3) issues.push("Research preview did not render all methods");
+  if (!(await preview.locator(".preview-project-highlights").isVisible())) issues.push("Research preview did not render selected work");
+  await page.getByLabel("Research Role", { exact: true }).fill("Research leadership · CMS verified");
+  await page.getByLabel("Selected Work or Venues", { exact: true }).fill("ACCV 2026 · CMS verified");
+  await preview.getByText("Research leadership · CMS verified", { exact: true }).waitFor({ timeout: 5000 });
+  await preview.getByText("ACCV 2026 · CMS verified", { exact: true }).waitFor({ timeout: 5000 });
   await page.waitForTimeout(1200);
   await page.screenshot({ path: path.join(output, "admin-research-preview-1440.png"), fullPage: true });
   await page.getByRole("button", { name: "Save", exact: true }).click();
@@ -271,6 +293,10 @@ try {
   if (!savedProject.includes("3D Vision & Spatial Intelligence — CMS verified")) issues.push("Research project edit was not saved");
   if (!savedProject.includes("layout: page") || !savedProject.includes("category: research"))
     issues.push("Research project metadata was not preserved");
+  if (!savedProject.includes("role: Research leadership · CMS verified") || !savedProject.includes("highlights: ACCV 2026 · CMS verified"))
+    issues.push("Research role or selected work was not saved");
+  if (!savedProject.includes("- Monocular 3D object detection") || !savedProject.includes("importance: 1"))
+    issues.push("Research methods or display order were not preserved");
   if (!savedProject.includes("ai-research.css")) issues.push("Research theme stylesheet was not preserved");
   await page.screenshot({ path: path.join(output, "admin-research-editor-1440.png"), fullPage: true });
 
