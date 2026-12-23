@@ -12,8 +12,8 @@ keywords: Duc Dung Nguyen, AITech Lab, ML4U, HCMUT, artificial intelligence, com
 url: https://saitamandd.github.io
 baseurl: ''
 footer_text: <link rel="stylesheet" href="/assets/css/ai-research.css"> <script src="/assets/js/background-rotation.js" defer></script> Head of <a href="https://aitechlab-ml4u.site/" target="_blank">AITechLab · ML4U</a> at <a href="https://hcmut.edu.vn/en" target="_blank">HCMUT</a>. Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a>.
-background_auto_rotate: true
-background_design: reasoning-lattice
+background_auto_rotate: false
+background_design: grounded-reality
 al_folio:
   api_version: 1
   compat:
