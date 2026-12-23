@@ -2,7 +2,7 @@
 title: about
 subtitle: Head of AITech Lab · Lecturer & Researcher · <span class="font-weight-bold">HCMUT</span>
 profile:
-  image: prof_pic.webp
+  image: IMG_7644.jpg
   align: right
   image_circular: true
   more_info: <p>Faculty of Computer Science and Engineering</p> <p>Ho Chi Minh City University of Technology</p> <p>Ho Chi Minh City, Vietnam</p>
