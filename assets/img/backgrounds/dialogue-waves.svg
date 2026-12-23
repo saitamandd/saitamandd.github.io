@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" fill="none">
+  <defs>
+    <linearGradient id="voice-one" x1="0" y1="300" x2="1440" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#267bbb" stop-opacity="0.04" />
+      <stop offset="0.32" stop-color="#267bbb" stop-opacity="0.25" />
+      <stop offset="0.72" stop-color="#55abd9" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#55abd9" stop-opacity="0.03" />
+    </linearGradient>
+    <linearGradient id="voice-two" x1="1440" y1="680" x2="0" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#338ac5" stop-opacity="0.04" />
+      <stop offset="0.38" stop-color="#338ac5" stop-opacity="0.22" />
+      <stop offset="0.7" stop-color="#74bce4" stop-opacity="0.17" />
+      <stop offset="1" stop-color="#74bce4" stop-opacity="0.03" />
+    </linearGradient>
+    <linearGradient id="wave-wash" x1="720" y1="270" x2="720" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#73bce6" stop-opacity="0.02" />
+      <stop offset="0.5" stop-color="#73bce6" stop-opacity="0.09" />
+      <stop offset="1" stop-color="#73bce6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M-80 422C120 422 128 250 328 250s220 324 424 324 232-280 428-280 220 128 340 128v222c-170 0-206-98-358-98-206 0-250 238-446 208C484 716 462 426 280 428 124 430 90 566-80 566Z" fill="url(#wave-wash)" />
+  <g stroke="url(#voice-one)" stroke-width="1.4">
+    <path d="M-80 422C120 422 128 250 328 250s220 324 424 324 232-280 428-280 220 128 340 128" />
+    <path d="M-80 450C118 450 152 292 330 292s196 250 420 250 246-214 430-214 198 122 340 122" />
+    <path d="M-80 478C118 478 174 338 332 338s174 170 416 170 254-142 432-142 182 112 340 112" />
+    <path d="M-80 394C122 394 106 208 326 208s246 408 426 408 214-364 428-364 238 142 340 142" opacity="0.65" />
+  </g>
+  <g stroke="url(#voice-two)" stroke-width="1.4">
+    <path d="M-80 620C116 620 198 538 352 538s214 144 392 144 208-322 408-322 222 234 368 234" />
+    <path d="M-80 650C122 650 202 574 354 574s200 74 390 74 220-250 408-250 220 226 368 226" />
+    <path d="M-80 590C108 590 192 502 350 502s226 216 394 216 196-394 408-394 224 240 368 240" opacity="0.7" />
+  </g>
+  <g stroke="#398cc4" opacity="0.24">
+    <path d="M300 250v210m56-172v106M720 490v242m64-352v250M1116 292v232m64-210v146" stroke-dasharray="4 9" />
+    <circle cx="328" cy="250" r="8" fill="#eef8fd" />
+    <circle cx="752" cy="574" r="11" fill="#eef8fd" />
+    <circle cx="744" cy="682" r="6" fill="#eef8fd" />
+    <circle cx="1180" cy="294" r="9" fill="#eef8fd" />
+    <circle cx="1152" cy="360" r="5" fill="#eef8fd" />
+    <circle cx="352" cy="538" r="6" fill="#eef8fd" />
+  </g>
+  <g fill="#3888c1" opacity="0.2">
+    <circle cx="174" cy="188" r="3" />
+    <circle cx="218" cy="152" r="5" />
+    <circle cx="442" cy="136" r="3" />
+    <circle cx="484" cy="180" r="4" />
+    <circle cx="902" cy="138" r="3" />
+    <circle cx="956" cy="102" r="5" />
+    <circle cx="1278" cy="738" r="4" />
+    <circle cx="1330" cy="780" r="3" />
+    <circle cx="1070" cy="806" r="5" />
+    <circle cx="484" cy="800" r="4" />
+  </g>
+</svg>
