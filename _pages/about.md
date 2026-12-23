@@ -1,26 +1,19 @@
 ---
-layout: about
 title: about
-permalink: /
 subtitle: Head of AITech Lab · Lecturer & Researcher · <span class="font-weight-bold">HCMUT</span>
-
 profile:
-  align: right
   image: prof_pic.webp
-  image_circular: false
-  more_info: >
-    <p>Faculty of Computer Science and Engineering</p>
-    <p>Ho Chi Minh City University of Technology</p>
-    <p>Ho Chi Minh City, Vietnam</p>
-
+  align: right
+  image_circular: true
+  more_info: <p>Faculty of Computer Science and Engineering</p> <p>Ho Chi Minh City University of Technology</p> <p>Ho Chi Minh City, Vietnam</p>
 selected_papers: true
 social: true
-
 announcements:
   enabled: false
-
 latest_posts:
   enabled: false
+layout: about
+permalink: /
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/ai-research.css' | relative_url }}">
