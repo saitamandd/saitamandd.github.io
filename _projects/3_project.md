@@ -2,6 +2,12 @@
 layout: page
 title: Reinforcement Learning for Autonomous Systems
 description: Learning-based decision-making for autonomous driving, robot navigation, and intelligent agents.
+role: Research leadership · Student mentorship
+methods:
+  - Transformer reinforcement learning
+  - Motion planning and lane mapping
+  - Safe, efficient policy learning
+highlights: ACML 2025 · SoftCTRL · Autonomous driving
 importance: 3
 category: research
 related_publications: false

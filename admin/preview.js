@@ -59,6 +59,7 @@
   const ResearchPreview = ({ entry, widgetFor, getAsset }) => {
     const image = entry.getIn(["data", "img"]);
     const source = portraitUrl(image, getAsset);
+    const methods = entry.getIn(["data", "methods"]);
 
     return h(
       "main",
@@ -69,6 +70,15 @@
         h("p", { className: "preview-kicker" }, "Research at AITech Lab · ML4U"),
         h("h1", editable("title"), entry.getIn(["data", "title"])),
         h("p", editable("description", "preview-description"), entry.getIn(["data", "description"])),
+        h("p", editable("role", "preview-project-role"), entry.getIn(["data", "role"])),
+        methods?.size
+          ? h(
+              "ul",
+              editable("methods", "preview-project-methods"),
+              methods.toArray().map((method, index) => h("li", { key: index }, method))
+            )
+          : null,
+        h("p", editable("highlights", "preview-project-highlights"), entry.getIn(["data", "highlights"])),
         source
           ? h(
               "figure",

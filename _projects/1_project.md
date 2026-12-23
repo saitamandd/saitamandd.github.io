@@ -2,6 +2,12 @@
 layout: page
 title: 3D Vision & Spatial Intelligence
 description: Monocular 3D perception, depth estimation, scene reconstruction, and visual localization.
+role: Research leadership · Student mentorship
+methods:
+  - Monocular 3D object detection
+  - Depth estimation and scene completion
+  - Cross-domain and semi-supervised learning
+highlights: ACCV 2026 · AAAI 2025 · IEEE OJSP 2025
 importance: 1
 category: research
 related_publications: false

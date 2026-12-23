@@ -2,6 +2,12 @@
 layout: page
 title: Speech & Multimodal Intelligence
 description: Speech enhancement, speaker extraction, low-resource language processing, and generative models.
+role: Research leadership · Student mentorship
+methods:
+  - Masked generative speech enhancement
+  - Target-speaker and voice extraction
+  - Low-resource language modelling
+highlights: ICASSP 2026 · Voice extraction · Bahnar text-to-speech
 importance: 2
 category: research
 related_publications: false

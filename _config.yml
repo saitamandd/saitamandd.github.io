@@ -11,6 +11,7 @@ description: >
   Duc Dung Nguyen is Head of AITech Lab and a lecturer and researcher at HCMUT, working in computer vision, speech processing, generative models, and reinforcement learning.
 footer_text: >
   <link rel="stylesheet" href="/assets/css/ai-research.css">
+  <script src="/assets/js/background-rotation.js" defer></script>
   Head of <a href="https://aitechlab-ml4u.site/" target="_blank">AITechLab · ML4U</a> at <a href="https://hcmut.edu.vn/en" target="_blank">HCMUT</a>.
   Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a>.
 keywords: Duc Dung Nguyen, AITech Lab, ML4U, HCMUT, artificial intelligence, computer vision, 3D vision, speech processing, reinforcement learning
@@ -27,6 +28,9 @@ back_to_top: true # set to false to disable the back to top button
 # -----------------------------------------------------------------------------
 # Theme
 # -----------------------------------------------------------------------------
+
+background_design: observation-field # Fixed design when daily rotation is disabled
+background_auto_rotate: true # Cycle through all four designs using the Asia/Saigon calendar date
 
 # repo color theme
 repo_theme_light: default # https://github.com/stats-organization/github-stats-extended/blob/master/packages/core/src/themes/README.md
@@ -358,6 +362,10 @@ jekyll-archives:
       categories: "/blog/:type/:name/"
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+    permalinks:
+      year: "/blog/:year/"
+      tags: "/blog/:type/:name/"
+      categories: "/blog/:type/:name/"
 
 display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
 display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
@@ -673,8 +681,7 @@ third_party_libraries:
       css: "sha256-ygRrixsQlBByBZiOcJamh7JByO9fP+/l5UPtKNJmRsE="
       js: "sha256-vG4vLmOB/AJbJ6awr7Wg4fxonG+fxAp4cIrbIFTvRXU="
     url:
-      css: "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@{{version}}/dist/cookieconsent.css"
-      js: "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@{{version}}/dist/cookieconsent.umd.js"
+      css: "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@{{version}}/dist/cookieconsent.umd.js"
     version: "3.1.0"
   vega:
     integrity:

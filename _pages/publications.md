@@ -11,6 +11,14 @@ nav_order: 1
 
 <p>Browse the complete archive below, including journal articles, conference papers, book chapters, and preprints. For project highlights, visit the <a href="https://aitechlab-ml4u.site/researches/">AITechLab research library</a>.</p>
 
-<div class="publications">
+<div class="publication-filters" data-publication-filters></div>
+
+<div class="publication-pagination" data-publication-pagination></div>
+
+<div class="publications" id="publication-results" data-publication-archive data-page-size="10">
 {% bibliography %}
 </div>
+
+<div class="publication-pagination" data-publication-pagination></div>
+
+<script defer src="{{ '/assets/js/publication-pagination.js' | relative_url }}"></script>
