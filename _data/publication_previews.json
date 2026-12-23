@@ -1,0 +1,294 @@
+{
+  "previews": [
+    {
+      "key": "vu2026monoladn",
+      "title": "MonoLaDN: Language-Guided DeNoising for Monocular 3D Object Detection",
+      "preview": "vu2026monoladn.webp"
+    },
+    {
+      "key": "tien2026quo",
+      "title": "Quo Vadis, Driving Scene Reconstruction? Occlusion-Aware Gaussian Densification",
+      "preview": "tien2026quo.webp"
+    },
+    {
+      "key": "tan2026ucan",
+      "title": "UCAN: Unified Convolutional Attention Network for Expansive Receptive Fields in Lightweight Super-Resolution",
+      "preview": "tan2026ucan.webp"
+    },
+    {
+      "key": "pham2026mage",
+      "title": "MAGE: A Coarse-to-Fine Speech Enhancer with Masked Generative Model",
+      "preview": "pham2026mage.webp"
+    },
+    {
+      "key": "vu2026mono3dv",
+      "title": "Mono3DV: Monocular 3D Object Detection with 3D-Aware Bipartite Matching and Variational Query DeNoising",
+      "preview": "vu2026mono3dv.webp"
+    },
+    {
+      "key": "trong2025tlsd",
+      "title": "TLSD: Breaking the Limit of Topological Lane Mapping with Graph Knowledge and Distance Awareness",
+      "preview": "trong2025tlsd.webp"
+    },
+    {
+      "key": "nguyen2025dpdiff",
+      "title": "DPDiff: Blind Image Inpainting with Dual-Prior Diffusion",
+      "preview": "nguyen2025dpdiff.webp"
+    },
+    {
+      "key": "vu2025monovqd",
+      "title": "MonoVQD: Monocular 3D Object Detection with Variational Query Denoising and Self-Distillation",
+      "preview": "vu2025monovqd.webp"
+    },
+    {
+      "key": "pham2025semisupervised",
+      "title": "Semi-supervised 3D Semantic Scene Completion with 2D Vision Foundation Model Guidance",
+      "preview": "pham2025semisupervised.webp"
+    },
+    {
+      "key": "le2025frustumvl",
+      "title": "FrustumVL: Frustum-Based Visual Localization Framework",
+      "preview": "le2025frustumvl.webp"
+    },
+    {
+      "key": "thanh2025uldepth",
+      "title": "ULDepth: Transform Self-Supervised Depth Estimation to Unpaired Multi-Domain Learning",
+      "preview": "thanh2025uldepth.webp"
+    },
+    {
+      "key": "vu2024monodssms",
+      "title": "MonoDSSMs: Efficient Monocular 3D Object Detection with Depth-Aware State Space Models",
+      "preview": "vu2024monodssms.webp"
+    },
+    {
+      "key": "thanh2024depthsegnet24",
+      "title": "DepthSegNet24: A Label-Free Model for Robust Day-Night Depth and Semantics",
+      "preview": "thanh2024depthsegnet24.webp"
+    },
+    {
+      "key": "huynh2024softctrl",
+      "title": "SoftCTRL: Soft Conservative KL-Control of Transformer Reinforcement Learning for Autonomous Driving",
+      "preview": "huynh2024softctrl.webp"
+    },
+    {
+      "key": "pham2024wanna",
+      "title": "Wanna Hear Your Voice: Adaptive, Effective, and Language-Agnostic Approach in Voice Extraction",
+      "preview": "pham2024wanna.webp"
+    },
+    {
+      "key": "khoa2024optimizing",
+      "title": "Optimizing 3D Semantic Scene Completion on Embedded Systems",
+      "preview": "khoa2024optimizing.webp"
+    },
+    {
+      "key": "thanh2024transfer",
+      "title": "Transfer multi-source knowledge via scale-aware online domain adaptation in depth estimation for autonomous driving",
+      "preview": "thanh2024transfer.webp"
+    },
+    {
+      "key": "tham2023ecmu",
+      "title": "eCMU: An Efficient Phase-aware Framework for Music Source Separation with Conformer",
+      "preview": "tham2023ecmu.webp"
+    },
+    {
+      "key": "vunguyen2023monovini",
+      "title": "MonoVINI: Seeing in the Dark with Virtual-World Supervision",
+      "preview": "vunguyen2023monovini.webp"
+    },
+    {
+      "key": "tranhoang2023mldse",
+      "title": "MLDSE: Multi-Task Learning for Depth and Segmentation Estimation",
+      "preview": "tranhoang2023mldse.webp"
+    },
+    {
+      "key": "vu2023investigation",
+      "title": "Investigation into Perceptual-Aware Optimization for Single-Image Super-Resolution in Embedded Systems",
+      "preview": "vu2023investigation.webp"
+    },
+    {
+      "key": "nguyen2023f2srgan",
+      "title": "F2SRGAN: A Lightweight Approach Boosting Perceptual Quality in Single Image Super-Resolution via a Revised Fast Fourier Convolution",
+      "preview": "nguyen2023f2srgan.webp"
+    },
+    {
+      "key": "le2023tritentionunet",
+      "title": "Tritention U-Net: A Modified U-Net Architecture for Lung Tumor Segmentation",
+      "preview": "le2023tritentionunet.webp"
+    },
+    {
+      "key": "huynh2023multimodal",
+      "title": "Multi-modal with Multiple Image Filters for Facial Emotion Recognition",
+      "preview": "huynh2023multimodal.webp"
+    },
+    {
+      "key": "huynh2023improving",
+      "title": "Improving Automatic Speech Recognition via Joint Training with Speech Enhancement as Multi-task Learning",
+      "preview": "huynh2023improving.webp"
+    },
+    {
+      "key": "mai2023fewshots",
+      "title": "Few-Shots Novel Space-Time View Synthesis from Consecutive Photos",
+      "preview": "mai2023fewshots.webp"
+    },
+    {
+      "key": "trung2023darkmde",
+      "title": "DarkMDE: Excavating Synthetic Images for Nighttime Depth Estimation Using Cross-Domain Supervision",
+      "preview": "trung2023darkmde.webp"
+    },
+    {
+      "key": "le2023stgsimvp",
+      "title": "STG-SimVP: Spatiotemporal GAN-Based SimVP for Video Prediction",
+      "preview": "le2023stgsimvp.webp"
+    },
+    {
+      "key": "ngo2022egac3d",
+      "title": "eGAC3D: enhancing depth adaptive convolution and depth estimation for monocular 3D object pose detection",
+      "preview": "ngo2022egac3d.webp"
+    },
+    {
+      "key": "nguyen2022linguistic",
+      "title": "A Linguistic-based Transfer Learning Approach for Low-resource Bahnar Text-to-Speech",
+      "preview": "nguyen2022linguistic.webp"
+    },
+    {
+      "key": "nghia2022improving",
+      "title": "Improving Automatic Speech Recognition for Low-Resource Language by Data Augmentation",
+      "preview": "nghia2022improving.webp"
+    },
+    {
+      "key": "dang2022attention",
+      "title": "Attention mechanics for improving online Multi-Object Tracking",
+      "preview": "dang2022attention.webp"
+    },
+    {
+      "key": "dat2022calibstylespeech",
+      "title": "Calib-StyleSpeech: A Zero-Shot Approach in Voice Cloning of High Adaptive Text to Speech System with Imbalanced Dataset",
+      "preview": "dat2022calibstylespeech.webp"
+    },
+    {
+      "key": "lam2022instancebased",
+      "title": "Instance-Based Transfer Learning Approach for Vietnamese Speech Synthesis with Very Low Resource",
+      "preview": "lam2022instancebased.webp"
+    },
+    {
+      "key": "bui2021gac3d",
+      "title": "GAC3D: improving monocular 3D object detection with ground-guide model and adaptive convolution",
+      "preview": "bui2021gac3d.webp"
+    },
+    {
+      "key": "do2021enhancing",
+      "title": "Enhancing Speech Signal Features with Linear Envelope Subtraction",
+      "preview": "do2021enhancing.webp"
+    },
+    {
+      "key": "dang2021coordinate",
+      "title": "Coordinate Attention UNet",
+      "preview": "dang2021coordinate.webp"
+    },
+    {
+      "key": "phan2020alternative",
+      "title": "An Alternative Lightness Control with GAN for Augmenting Camera Data",
+      "preview": "phan2020alternative.webp"
+    },
+    {
+      "key": "lam2019alternative",
+      "title": "Alternative Vietnamese Speech Synthesis System with Phoneme Structure",
+      "preview": "lam2019alternative.webp"
+    },
+    {
+      "key": "dang2019azimuth",
+      "title": "Azimuth Angle Detection with Single Shot MultiBox Detecting Model",
+      "preview": "dang2019azimuth.webp"
+    },
+    {
+      "key": "vanquan2019alternative",
+      "title": "An Alternative Deep Model for Turn-Based Conversations",
+      "preview": "vanquan2019alternative.webp"
+    },
+    {
+      "key": "nguyen2019aat",
+      "title": "AAT: An Efficient Model for Synthesizing Long Sequences on a Small Dataset",
+      "preview": "nguyen2019aat.webp"
+    },
+    {
+      "key": "tran2018predictive",
+      "title": "A Predictive Model for ECG Signals Collected from Specialized IoT Devices using Deep Learning",
+      "preview": "tran2018predictive.webp"
+    },
+    {
+      "key": "nguyen2015multipleconstraint",
+      "title": "Multiple‐constraint variational framework and image restoration problems",
+      "preview": "nguyen2015multipleconstraint.webp"
+    },
+    {
+      "key": "nguyen2015determination",
+      "title": "Determination of 3D object pose in point cloud with CAD model",
+      "preview": "nguyen2015determination.webp"
+    },
+    {
+      "key": "vinhdinhnguyen2014local",
+      "title": "Local Density Encoding for Robust Stereo Matching",
+      "preview": "vinhdinhnguyen2014local.webp"
+    },
+    {
+      "key": "lee2014design",
+      "title": "Design and Implementation of Depth Image Based Real-Time Human Detection",
+      "preview": "lee2014design.webp"
+    },
+    {
+      "key": "nguyen2014support",
+      "title": "Support Local Pattern and its Application to Disparity Improvement and Texture Classification",
+      "preview": "nguyen2014support.webp"
+    },
+    {
+      "key": "nguyen2013fast",
+      "title": "A Fast Evolutionary Algorithm for Real-Time Vehicle Detection",
+      "preview": "nguyen2013fast.webp"
+    },
+    {
+      "key": "dungnguyen2013enhancing",
+      "title": "Enhancing accuracy and sharpness of motion field with adaptive scheme and occlusion‐aware filter",
+      "preview": "dungnguyen2013enhancing.webp"
+    },
+    {
+      "key": "nguyen2012adaptive",
+      "title": "Adaptive ternary-derivative pattern for disparity enhancement",
+      "preview": "nguyen2012adaptive.webp"
+    },
+    {
+      "key": "nguyen2012real",
+      "title": "Toward Real-Time Vehicle Detection Using Stereo Vision and an Evolutionary Algorithm",
+      "preview": "nguyen2012real.webp"
+    },
+    {
+      "key": "nguyen2011tuning",
+      "title": "Tuning optical flow estimation with image-driven functions",
+      "preview": "nguyen2011tuning.webp"
+    },
+    {
+      "key": "nguyen2011improving",
+      "title": "Improving Motion Estimation Using Image-Driven Functions and Hybrid Scheme",
+      "preview": "nguyen2011improving.webp"
+    },
+    {
+      "key": "jin2010pipelined",
+      "title": "Pipelined Hardware Architecture for High-Speed Optical Flow Estimation Using FPGA",
+      "preview": "jin2010pipelined.webp"
+    },
+    {
+      "key": "nguyen2009fingertip",
+      "title": "Fingertip detection with morphology and geometric calculation",
+      "preview": "nguyen2009fingertip.webp"
+    },
+    {
+      "key": "dongkyunkim2009realtime",
+      "title": "Real-time binary shape matching system based on FPGA",
+      "preview": "dongkyunkim2009realtime.webp"
+    },
+    {
+      "key": "dungducnguyen2009finger",
+      "title": "Finger extraction from scene with grayscale morphology and BLOB analysis",
+      "preview": "dungducnguyen2009finger.webp"
+    }
+  ]
+}
