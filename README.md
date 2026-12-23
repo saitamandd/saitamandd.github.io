@@ -2,7 +2,7 @@
 
 A blue-white AI research profile based on [al-folio](https://github.com/alshedivat/al-folio), with an abstract neural-network background and pages for publications, research, teaching, and a data-driven CV. The included GitHub Actions workflow deploys the site to GitHub Pages.
 
-**Current status:** locally configured and verified, but not yet published. Academic content comes from the owner's public LinkedIn profile and AITechLab · ML4U website. Course titles and schedules, language proficiency, and a downloadable CV PDF still require the owner's input.
+**Current status:** published at [saitamandd.github.io](https://saitamandd.github.io/). Academic content comes from the owner's public LinkedIn profile and AITechLab · ML4U website. Course titles and schedules, language proficiency, and a downloadable CV PDF still require the owner's input.
 
 ## Edit your content
 
@@ -33,7 +33,9 @@ The site includes [Sveltia CMS](https://sveltiacms.app/) at `/admin/`. It provid
 2. In a Chromium-based browser such as Chrome or Edge, open `http://localhost:7100/admin/index.html`.
 3. Click **Work with Local Repository** and select this project's root directory (`app`). The browser will ask for permission to read and save files.
 4. Choose a collection, edit the content, and click **Save**. Changes are written directly to the local source files.
-5. Review the updated public pages and the Git diff, then commit and push when ready.
+5. To replace the portrait, open **Pages & Settings → Homepage & Biography → Profile Card → Profile Photo**, then choose or upload an image. The hexagonal frame is applied automatically; keep the existing `image_circular: false` setting unchanged.
+6. Use the live preview beside the homepage, teaching, research, and page-settings fields. Homepage and research previews update as you type, including newly selected images. Click a highlighted preview region (or focus it and press Enter) to locate the matching editor field; editing still happens in the form beside the preview.
+7. Review the updated public pages and the Git diff, then commit and push when ready.
 
 Local folder access requires a Chromium-based browser. The CMS does not push or pull Git changes automatically. Optional local Git commits can be enabled under **Settings → Developer → Commit Changes to Git**; leave this off if you prefer to review and commit changes yourself.
 
@@ -95,7 +97,7 @@ To test the content manager separately, run:
 npm run test:cms
 ```
 
-The CMS test opens the real admin interface and verifies homepage, research, BibTeX, and CV editing against an isolated in-memory repository. It does not modify your source files, automate the native folder picker, or test GitHub authentication.
+The CMS test opens the real admin interface and verifies homepage, research, BibTeX, and CV editing against an isolated in-memory repository. It also checks live homepage and research previews, click-to-highlight, the hexagonal portrait, and portrait upload/replacement. It does not modify your source files, automate the native folder picker, or test GitHub authentication.
 
 ## Deploy to GitHub Pages
 

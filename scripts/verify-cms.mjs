@@ -209,10 +209,39 @@ try {
   await page.waitForTimeout(4000);
   await page.screenshot({ path: path.join(output, "admin-content-1440.png"), fullPage: true });
   await page.getByText("Homepage & Biography", { exact: true }).click();
-  await page.waitForTimeout(1500);
+  const preview = page.frameLocator("iframe");
+  await preview.locator(".preview-post").waitFor({ timeout: 15000 });
+  await page.waitForTimeout(1000);
+  const previewPortrait = preview.locator('[data-key-path="profile.image"] img');
+  const previewClipPath = await previewPortrait.evaluate((image) => getComputedStyle(image).clipPath);
+  if (!previewClipPath.includes("polygon")) issues.push("Homepage preview portrait is not hexagonal");
+  if (!(await previewPortrait.evaluate((image) => image.complete && image.naturalWidth > 0))) issues.push("Homepage preview portrait did not load");
   await page.screenshot({ path: path.join(output, "admin-home-editor-1440.png"), fullPage: true });
   const subtitle = page.getByLabel("Subtitle", { exact: true });
   await subtitle.fill("Head of AITech Lab · CMS save verification");
+  await preview.getByText("Head of AITech Lab · CMS save verification", { exact: true }).waitFor({ timeout: 5000 });
+  await preview.locator('[data-key-path="subtitle"]').click();
+  await page.waitForTimeout(300);
+  if (!(await subtitle.evaluate((field) => field === document.activeElement))) issues.push("Preview click did not focus the matching subtitle field");
+
+  await page.getByText("Replace", { exact: true }).click();
+  const imageDialog = page.getByRole("dialog");
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await imageDialog.getByRole("button", { name: "Upload", exact: true }).click();
+  const fileChooser = await fileChooserPromise;
+  await fileChooser.setFiles({
+    name: "cms-portrait.webp",
+    mimeType: "image/webp",
+    buffer: await readFile(path.join(root, "assets/img/prof_pic.webp")),
+  });
+  await imageDialog.getByText("cms-portrait.webp", { exact: true }).waitFor({ timeout: 10000 });
+  await imageDialog.getByRole("button", { name: "Insert", exact: true }).click();
+  await page.waitForTimeout(800);
+  const replacementSource = await previewPortrait.getAttribute("src");
+  if (!replacementSource || replacementSource.includes("prof_pic.webp")) issues.push("Selected portrait did not update the live preview");
+  if (!(await previewPortrait.evaluate((image) => image.complete && image.naturalWidth > 0))) issues.push("Replacement portrait did not load");
+  await page.screenshot({ path: path.join(output, "admin-home-image-replaced-1440.png"), fullPage: true });
+
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.waitForTimeout(1200);
   const savedHome = await page.evaluate(() => window.__cmsTestFiles["_pages/about.md"]);
@@ -220,13 +249,20 @@ try {
   if (!savedHome.includes("layout: about") || !savedHome.includes("permalink: /")) issues.push("Homepage front matter was not preserved");
   if (!savedHome.includes("I founded")) issues.push("Homepage body was not preserved");
   if (!savedHome.includes("ai-research.css")) issues.push("Homepage theme stylesheet was not preserved");
+  if (!savedHome.includes("image: cms-portrait.webp")) issues.push("Homepage portrait filename was not saved correctly");
+  const uploadedPortrait = await page.evaluate(() => window.__cmsTestFiles["assets/img/cms-portrait.webp"]);
+  if (!uploadedPortrait) issues.push("Replacement portrait was not saved to assets/img");
 
   await page.getByText("Pages & Settings", { exact: true }).first().click();
   await page.waitForTimeout(500);
   await page.getByText("Research Projects", { exact: true }).click();
   await page.waitForTimeout(500);
   await page.getByText("3D Vision & Spatial Intelligence", { exact: true }).click();
+  await preview.locator(".preview-research").waitFor({ timeout: 10000 });
   await page.getByLabel("Project Title", { exact: true }).fill("3D Vision & Spatial Intelligence — CMS verified");
+  await preview.getByRole("heading", { name: "3D Vision & Spatial Intelligence — CMS verified", exact: true }).waitFor({ timeout: 5000 });
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: path.join(output, "admin-research-preview-1440.png"), fullPage: true });
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.waitForTimeout(1000);
   const savedProject = await page.evaluate(() => window.__cmsTestFiles["_projects/1_project.md"]);
