@@ -2,6 +2,7 @@ import { chromium } from "playwright";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { updateBibliography } from "./sync-publication-previews.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.resolve(root, "../.tools/verification");
@@ -18,6 +19,7 @@ const fixturePaths = [
   "_projects/2_project.md",
   "_projects/3_project.md",
   "_bibliography/papers.bib",
+  "_data/publication_previews.json",
   "_data/cv.yml",
   "_data/socials.yml",
 ];
@@ -290,6 +292,49 @@ try {
     issues.push("BibTeX front matter or records were not preserved");
   }
   await page.screenshot({ path: path.join(output, "admin-publications-editor-1440.png"), fullPage: true });
+
+  await page.getByText("Publications (BibTeX)", { exact: true }).first().click();
+  await page.waitForTimeout(400);
+  await page.getByText("Publication Thumbnails", { exact: true }).click();
+  await page.waitForTimeout(1000);
+  await page.getByRole("button", { name: "Expand", exact: true }).first().click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(output, "admin-publication-thumbnail-item-1440.png"), fullPage: true });
+  await page.getByText("Replace", { exact: true }).click();
+  const thumbnailDialog = page.getByRole("dialog");
+  const thumbnailChooserPromise = page.waitForEvent("filechooser");
+  await thumbnailDialog.getByRole("button", { name: "Upload", exact: true }).click();
+  const thumbnailChooser = await thumbnailChooserPromise;
+  await thumbnailChooser.setFiles({
+    name: "cms-publication.webp",
+    mimeType: "image/webp",
+    buffer: await readFile(path.join(root, "assets/img/publication_preview/tan2026ucan.webp")),
+  });
+  await thumbnailDialog.getByText("cms-publication.webp", { exact: true }).waitFor({ timeout: 10000 });
+  await thumbnailDialog.getByRole("button", { name: "Insert", exact: true }).click();
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: path.join(output, "admin-publication-thumbnail-1440.png"), fullPage: true });
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.waitForTimeout(1200);
+  const savedPreviewData = await page.evaluate(() => window.__cmsTestFiles["_data/publication_previews.json"]);
+  const savedPreviews = JSON.parse(savedPreviewData);
+  if (!Array.isArray(savedPreviews.previews) || savedPreviews.previews.length !== 58) issues.push("Publication thumbnail list was not preserved");
+  if (savedPreviews.previews?.[0]?.preview !== "cms-publication.webp") issues.push("Publication thumbnail selection was not saved");
+  if (savedPreviews.previews?.[0]?.key !== "vu2026monoladn") issues.push("Publication thumbnail key was changed unexpectedly");
+  const uploadedThumbnail = await page.evaluate(() => window.__cmsTestFiles["assets/img/publication_preview/cms-publication.webp"]);
+  if (!uploadedThumbnail) issues.push("Publication thumbnail was not uploaded to publication_preview");
+  try {
+    const synchronized = updateBibliography(savedBibliography, savedPreviews.previews);
+    if (!/@inproceedings\{vu2026monoladn,[\s\S]*?preview\s*= \{cms-publication\.webp\}/.test(synchronized)) {
+      issues.push("Thumbnail synchronization did not update the matching BibTeX entry");
+    }
+    if (!synchronized.includes("MonoLaDN — CMS verified") || !synchronized.includes("preview      = {tan2026ucan.webp}")) {
+      issues.push("Thumbnail synchronization did not preserve unrelated publication content");
+    }
+    if (updateBibliography(synchronized, savedPreviews.previews) !== synchronized) issues.push("Thumbnail synchronization is not idempotent");
+  } catch (error) {
+    issues.push(`Thumbnail synchronization failed: ${error.message}`);
+  }
 
   await page.getByText("Publications (BibTeX)", { exact: true }).first().click();
   await page.waitForTimeout(500);

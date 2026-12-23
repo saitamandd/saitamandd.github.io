@@ -101,6 +101,26 @@ if ((await search.count()) && (await search.evaluate((element) => element.visibl
 }
 
 await page.goto(`${base}/publications/`, { waitUntil: "networkidle" });
+await page.waitForFunction(() => {
+  const images = [...document.querySelectorAll(".publications img.preview")];
+  return images.length === 58 && images.every((image) => image.complete && image.naturalWidth > 0);
+});
+const publicationLibrary = await page.evaluate(() => {
+  const entries = [...document.querySelectorAll(".publications ol.bibliography > li")];
+  const images = [...document.querySelectorAll(".publications img.preview")];
+  return {
+    entries: entries.length,
+    previews: images.length,
+    uniquePreviews: new Set(images.map((image) => image.currentSrc)).size,
+    localPreviews: images.every((image) => image.currentSrc.includes("/assets/img/publication_preview/")),
+    loadedPreviews: images.every((image) => image.complete && image.naturalWidth > 0),
+  };
+});
+metrics.publicationLibrary = publicationLibrary;
+if (publicationLibrary.entries !== 58 || publicationLibrary.previews !== 58 || publicationLibrary.uniquePreviews !== 58) {
+  issues.push(`publications: expected 58 entries with 58 unique previews, received ${JSON.stringify(publicationLibrary)}`);
+}
+if (!publicationLibrary.localPreviews || !publicationLibrary.loadedPreviews) issues.push("publications: one or more local previews did not load");
 await page.locator(".links a.bibtex").first().click();
 await page.waitForTimeout(200);
 if (!(await page.locator("div.bibtex").first().isVisible())) issues.push("publications: BibTeX did not expand");
