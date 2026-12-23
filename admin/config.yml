@@ -263,7 +263,35 @@ collections:
           - name: body
             label: BibTeX Records
             widget: text
-            hint: Keep the two front-matter delimiter lines at the top. Add doi, url, pdf, or code only when those resources exist.
+            hint: Keep the two front-matter delimiter lines at the top. Add doi, url, pdf, or code only when those resources exist. Manage thumbnails in Publication Thumbnails below.
+
+      - name: thumbnails
+        label: Publication Thumbnails
+        file: _data/publication_previews.json
+        format: json
+        fields:
+          - name: previews
+            label: Publication Images
+            label_singular: Publication Image
+            widget: list
+            summary: "{{fields.title}}"
+            collapsed: auto
+            fields:
+              - name: key
+                label: BibTeX Key
+                widget: string
+                hint: Must exactly match the publication key in the BibTeX library, for example vu2026monoladn.
+              - name: title
+                label: Publication Title
+                widget: string
+                hint: Used only to help you identify the publication in this list.
+              - name: preview
+                label: Thumbnail Image
+                widget: image
+                media_folder: /assets/img/publication_preview
+                public_folder: ""
+                accept: image/webp,image/png,image/jpeg
+                hint: Choose or upload a paper figure, first-page preview, or custom cover. Saving triggers thumbnail synchronization during the next site build.
 
   - name: cv_data
     label: CV Content
