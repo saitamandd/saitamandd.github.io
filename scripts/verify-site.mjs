@@ -420,7 +420,7 @@ const mobileFilters = await mobile.evaluate(() => ({
   ),
 }));
 if (mobileFilters.horizontalOverflow || !mobileFilters.touchTargets)
-  issues.push("publications: mobile filters failed ${JSON.stringify(mobileFilters)}");
+  issues.push(`publications: mobile filters failed ${JSON.stringify(mobileFilters)}`);
 await mobile.locator(".publications li:not([hidden]) .links a.bibtex").click();
 await mobile.waitForTimeout(200);
 if (await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
