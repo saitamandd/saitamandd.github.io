@@ -170,6 +170,25 @@ collections:
             label: Footer Text
             widget: text
             hint: Basic HTML links are supported.
+          - name: background_auto_rotate
+            label: Rotate Background Every Day
+            widget: boolean
+            default: true
+            hint: Cycle through all four designs once per Asia/Saigon calendar day.
+          - name: background_design
+            label: Background Design
+            widget: select
+            default: observation-field
+            options:
+              - label: Observation Field (Observe)
+                value: observation-field
+              - label: Reasoning Lattice (Reason)
+                value: reasoning-lattice
+              - label: Dialogue Waves (Converse)
+                value: dialogue-waves
+              - label: Grounded Reality (Be real)
+                value: grounded-reality
+            hint: Choose the fixed design used when daily rotation is off, or the initial fallback while rotation loads.
 
       - name: socials
         label: Academic & Social Links
@@ -225,6 +244,23 @@ collections:
       - name: description
         label: Short Summary
         widget: text
+      - name: role
+        label: Research Role
+        widget: string
+        hint: For example, research leadership, supervision, or collaboration.
+      - name: methods
+        label: Methods and Research Directions
+        widget: list
+        label_singular: Method
+        summary: "{{fields.method}}"
+        field:
+          name: method
+          label: Method
+          widget: string
+      - name: highlights
+        label: Selected Work or Venues
+        widget: string
+        hint: A short line of representative venues, outputs, or application areas.
       - name: importance
         label: Display Order
         widget: number
@@ -236,10 +272,13 @@ collections:
         widget: hidden
         default: research
       - name: img
-        label: Card Image Path
-        widget: string
+        label: Card Image
+        widget: image
         required: false
-        hint: Optional path such as assets/img/project-image.jpg.
+        media_folder: /assets/img
+        public_folder: ""
+        accept: image/*
+        hint: Optional research figure or project image.
       - name: related_publications
         label: Show Related Publications
         widget: boolean
