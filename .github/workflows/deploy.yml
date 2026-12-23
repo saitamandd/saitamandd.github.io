@@ -10,6 +10,7 @@ on:
       - "**.bib"
       - "**.html"
       - "**.js"
+      - "**.json"
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
@@ -37,6 +38,7 @@ on:
       - "**.bib"
       - "**.html"
       - "**.js"
+      - "**.json"
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
@@ -79,6 +81,8 @@ jobs:
           cache: "npm"
       - name: Install JS deps 📦
         run: npm ci
+      - name: Synchronize publication thumbnails 🖼️
+        run: npm run sync:publications
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@dffe9a5223d84653c13374032382f6bb5de8e5ef # v0.17.0
         with:
