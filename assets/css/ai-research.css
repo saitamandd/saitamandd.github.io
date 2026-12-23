@@ -1,6 +1,6 @@
 /* Blue-white academic theme for Duc Dung Nguyen's AI research profile. */
 :root {
-  --ai-background-image: url("../img/backgrounds/observation-field.svg");
+  --ai-background-image: url("../img/backgrounds/reasoning-lattice.svg");
   --ai-background-rotation: "true";
   --ai-blue-950: oklch(24% 0.075 255);
   --ai-blue-800: oklch(38% 0.12 255);
