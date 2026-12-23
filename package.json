@@ -1,7 +1,10 @@
 {
   "scripts": {
+    "predev": "node scripts/sync-publication-previews.mjs",
     "dev": "node scripts/jekyll.mjs serve --host 0.0.0.0 --port 7100",
+    "prebuild": "node scripts/sync-publication-previews.mjs",
     "build": "node scripts/jekyll.mjs build",
+    "sync:publications": "node scripts/sync-publication-previews.mjs",
     "test:site": "node scripts/verify-site.mjs",
     "test:cms": "node scripts/verify-cms.mjs",
     "lint:prettier": "prettier . --check",
