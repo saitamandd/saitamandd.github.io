@@ -25,7 +25,7 @@ collections:
     icon: dashboard
     description: Manage your homepage, teaching page, site details, and academic links.
     editor:
-      preview: false
+      preview: true
     files:
       - name: home
         label: Homepage & Biography
@@ -44,16 +44,19 @@ collections:
             widget: object
             fields:
               - name: image
-                label: Profile Image Filename
-                widget: string
-                hint: Upload images through Assets, then enter the filename, for example prof_pic.jpg.
+                label: Profile Photo
+                widget: image
+                media_folder: /assets/img
+                public_folder: ""
+                accept: image/*
+                hint: Choose an existing image or upload a new portrait. It will use the site's blue-white hexagonal frame automatically.
               - name: align
                 label: Desktop Alignment
                 widget: select
                 options: [right, left]
               - name: image_circular
-                label: Circular Image
-                widget: boolean
+                widget: hidden
+                default: false
               - name: more_info
                 label: Department and Address
                 widget: text
@@ -211,7 +214,7 @@ collections:
       value: research
     summary: "{{title}}"
     editor:
-      preview: false
+      preview: true
     fields:
       - name: layout
         widget: hidden
